@@ -1,0 +1,39 @@
+{
+  "period": "2026年4月",
+  "updated": "2026-04-24",
+  "records": [
+    {
+      "date": "2026/4/24",
+      "dow": "金",
+      "platform": "google business",
+      "category": "修正",
+      "detail": "ホームページとビジネスプロフィールの情報を完全一致させ、上位表示されやすくしました。",
+      "posts": null,
+      "reach": null,
+      "eg": null,
+      "fw": null
+    },
+    {
+      "date": "2026/4/24",
+      "dow": "金",
+      "platform": "Instagram",
+      "category": "修正",
+      "detail": "インスタの名前を修正し「鹿児島　染め放題」で上位表示されるようにしました。またプロフィール文を見やすくし、店舗までのマップを追加しました。",
+      "posts": null,
+      "reach": null,
+      "eg": null,
+      "fw": null
+    },
+    {
+      "date": "2026/4/24",
+      "dow": "金",
+      "platform": "Instagram",
+      "category": "ストーリーズ",
+      "detail": "ストーリーズ投稿を行いインスタのアルゴリズムにアカウントの活動再開を伝えるとともに、フォロワーへの認知のきっかけ作りを行いました。",
+      "posts": null,
+      "reach": null,
+      "eg": null,
+      "fw": null
+    }
+  ]
+}
