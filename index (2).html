@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SNS運用レポート｜オリジーヌ様</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0; --surface: #ffffff; --surface2: #f0eeea;
+    --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.14);
+    --text: #1a1a18; --text-muted: #6b6b65; --text-faint: #a0a09a;
+    --accent: #2d5be3; --accent-bg: #edf1fd; --accent-text: #1a3aaa;
+    --ig-bg:#fce8f1;--ig-text:#8b1f51; --gb-bg:#e8f0fe;--gb-text:#1a4aa3;
+    --green-bg:#e6f4ea;--green-text:#1e6b35; --red-bg:#fce8e6;--red-text:#8b1a1a;
+    --gray-bg:#f1efea;--gray-text:#555550;
+    --radius:12px;--radius-sm:8px;--radius-pill:100px;
+    --shadow:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+  .header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 18px;position:sticky;top:0;z-index:100}
+  .header-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .service-label{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:2px}
+  .client-name{font-size:16px;font-weight:700;color:var(--text)}
+  .refresh-btn{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--radius-pill);border:1.5px solid var(--accent);background:var(--accent-bg);color:var(--accent-text);font-size:13px;font-weight:500;font-family:'Noto Sans JP',sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:opacity .15s}
+  .refresh-btn:active{opacity:.7;transform:scale(.97)}
+  .refresh-btn.loading{opacity:.5;pointer-events:none}
+  .refresh-icon{font-size:14px;display:inline-block}
+  .refresh-icon.spin{animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .main{max-width:640px;margin:0 auto;padding:14px 14px 80px}
+  .meta-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .meta-pills{display:flex;gap:6px;flex-wrap:wrap}
+  .meta-pill{font-size:11px;color:var(--text-muted);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px 10px}
+  .last-updated{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-faint)}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+  .stat-card{background:var(--surface);border-radius:var(--radius-sm);border:1px solid var(--border);padding:10px 10px 8px}
+  .stat-label{font-size:10px;color:var(--text-faint);margin-bottom:3px}
+  .stat-value{font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.02em;line-height:1}
+  .stat-unit{font-size:11px;font-weight:400;color:var(--text-muted);margin-left:1px}
+  .filter-section{margin-bottom:12px}
+  .filter-label-text{font-size:10px;color:var(--text-faint);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+  .filter-bar{display:flex;gap:6px;flex-wrap:wrap}
+  .fbtn{font-size:12px;font-family:'Noto Sans JP',sans-serif;padding:5px 12px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--surface);color:var(--text-muted);cursor:pointer;transition:all .1s}
+  .fbtn.active{background:var(--text);color:#fff;border-color:var(--text);font-weight:500}
+  .section-header{display:flex;align-items:center;margin-bottom:8px}
+  .section-count{font-size:11px;font-weight:500;color:var(--text-muted);background:var(--surface2);border-radius:var(--radius-pill);padding:2px 9px}
+  .log-list{display:flex;flex-direction:column;gap:8px}
+  .log-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);animation:fadeUp .18s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  .card-header{display:flex;align-items:center;gap:7px;padding:11px 13px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .card-date{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--text-muted)}
+  .card-dow{font-size:10px;color:var(--text-faint);background:var(--surface2);border-radius:var(--radius-pill);padding:1px 7px}
+  .spacer{flex:1}
+  .platform-pill{font-size:11px;font-weight:500;padding:3px 9px;border-radius:var(--radius-pill);white-space:nowrap}
+  .p-ig{background:var(--ig-bg);color:var(--ig-text)}.p-gb{background:var(--gb-bg);color:var(--gb-text)}
+  .p-x{background:var(--gray-bg);color:var(--gray-text)}.p-tk{background:var(--green-bg);color:var(--green-text)}
+  .p-yt{background:var(--red-bg);color:var(--red-text)}.p-ln{background:var(--green-bg);color:var(--green-text)}
+  .p-fb{background:var(--gb-bg);color:var(--gb-text)}.p-def{background:var(--gray-bg);color:var(--gray-text)}
+  .cat-pill{font-size:11px;padding:3px 9px;border-radius:var(--radius-pill);background:var(--surface2);color:var(--text-muted);border:1px solid var(--border);white-space:nowrap}
+  .card-body{padding:11px 13px}
+  .card-detail{font-size:13px;color:var(--text-muted);line-height:1.7}
+  .card-no-detail{font-size:12px;color:var(--text-faint);font-style:italic}
+  .card-metrics{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px solid var(--border)}
+  .card-metric{font-size:11px;color:var(--text-faint)}
+  .card-metric strong{font-weight:600;color:var(--text);margin-left:3px}
+  .empty-state{text-align:center;padding:3rem 1rem;color:var(--text-faint);font-size:13px}
+  .error-banner{background:var(--red-bg);color:var(--red-text);border:1px solid rgba(139,26,26,.15);border-radius:var(--radius-sm);padding:10px 14px;font-size:12px;margin-bottom:12px;line-height:1.7}
+  .skeleton{background:linear-gradient(90deg,var(--surface2) 25%,#e8e6e0 50%,var(--surface2) 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:var(--radius-sm);height:78px}
+  @keyframes shimmer{to{background-position:-200% 0}}
+  .setup-box{background:var(--accent-bg);border:1px solid rgba(45,91,227,.2);border-radius:var(--radius);padding:16px;margin-bottom:14px;font-size:13px;line-height:1.8;color:var(--text-muted)}
+  .setup-box strong{color:var(--accent-text)}
+  .setup-box ol{padding-left:1.2em;margin-top:8px}
+  .setup-box li{margin-bottom:4px}
+  .setup-box code{background:rgba(45,91,227,.1);color:var(--accent-text);padding:1px 5px;border-radius:4px;font-family:'DM Mono',monospace;font-size:11px}
+  .footer-note{text-align:center;font-size:10px;color:var(--text-faint);margin-top:24px;padding-top:14px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div>
+      <div class="service-label">SNS運用代行レポート</div>
+      <div class="client-name">オリジーヌ様</div>
+    </div>
+    <button class="refresh-btn" id="refresh-btn" onclick="loadData()">
+      <span class="refresh-icon" id="refresh-icon">↻</span>
+      <span id="refresh-label">更新</span>
+    </button>
+  </div>
+</header>
+
+<main class="main">
+  <div class="meta-row">
+    <div class="meta-pills">
+      <span class="meta-pill">担当：藤崎</span>
+      <span class="meta-pill" id="period-label">2026年4月</span>
+    </div>
+    <div class="last-updated" id="last-updated">—</div>
+  </div>
+  <div class="stats-grid" id="stats-grid"></div>
+  <div class="filter-section">
+    <div class="filter-label-text">日付で絞り込む</div>
+    <div class="filter-bar" id="day-filter"></div>
+  </div>
+  <div class="section-header">
+    <span class="section-count" id="log-count">0件</span>
+  </div>
+  <div id="error-area"></div>
+  <div class="log-list" id="log-list">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </div>
+  <div class="footer-note">本レポートはSNS運用代行サービスの一環として作成しています。</div>
+</main>
+
+<script>
+// ★ ここにスプレッドシートのCSV公開URLを貼り付けてください ★
+// 設定方法は下の「初回設定が必要です」の案内を参照
+const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQJH4bH1a9w6pJPweg4zwd2B1tcg_CUGAyGf46OwZ6AWYmz1-qO2XjkjcOAASDHCQ/pub?gid=119930691&single=true&output=csv';
+
+let DATA = [], activeDay = 'all';
+
+function pClass(p) {
+  if (!p) return 'p-def';
+  const s = p.toLowerCase();
+  if (s.includes('instagram')) return 'p-ig';
+  if (s.includes('google'))    return 'p-gb';
+  if (s.includes('x(') || s === 'x') return 'p-x';
+  if (s.includes('tiktok'))   return 'p-tk';
+  if (s.includes('youtube'))  return 'p-yt';
+  if (s.includes('line'))     return 'p-ln';
+  if (s.includes('facebook')) return 'p-fb';
+  return 'p-def';
+}
+
+function parseCsv(text) {
+  const rows = [];
+  for (const line of text.split(/\r?\n/)) {
+    const cols = []; let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') { if (inQ && line[i+1]==='"'){cur+='"';i++;}else inQ=!inQ; }
+      else if (c===',' && !inQ) { cols.push(cur.trim()); cur=''; }
+      else cur += c;
+    }
+    cols.push(cur.trim());
+    rows.push(cols);
+  }
+  return rows;
+}
+
+function extractRecords(rows) {
+  let hdr = -1;
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i][0]==='日付' && rows[i][1]==='曜日') { hdr=i; break; }
+  }
+  if (hdr===-1) return [];
+  const records = [];
+  for (let i = hdr+1; i < rows.length; i++) {
+    const r = rows[i];
+    const date = (r[0]||'').trim();
+    if (!date || date.startsWith('※')) break;
+    if (!date.match(/^\d{4}\/\d{1,2}\/\d{1,2}$/)) continue;
+    const platform = (r[2]||'').trim();
+    const category = (r[3]||'').trim();
+    if (!platform && !category) continue;
+    const n = v => (v!==''&&v!=null&&v!==undefined) ? (parseInt(v)||null) : null;
+    records.push({
+      date, dow: (r[1]||'').replace('曜日',''),
+      platform, category,
+      detail: (r[4]||'').replace(/\s+/g,' ').trim(),
+      posts:n(r[5]), reach:n(r[6]), eg:n(r[7]), fw:n(r[8])
+    });
+  }
+  return records;
+}
+
+async function loadData() {
+  const btn=document.getElementById('refresh-btn'),icon=document.getElementById('refresh-icon'),
+        label=document.getElementById('refresh-label'),ea=document.getElementById('error-area');
+  btn.classList.add('loading'); icon.classList.add('spin');
+  label.textContent='取得中...'; ea.innerHTML='';
+  document.getElementById('log-list').innerHTML='<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+
+
+
+  try {
+    const res = await fetch(CSV_URL+'&t='+Date.now());
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const records = extractRecords(parseCsv(await res.text()));
+    if (!records.length) throw new Error('作業データが見つかりませんでした');
+    DATA=records; activeDay='all';
+    rebuildFilter(); update();
+    const now=new Date();
+    document.getElementById('last-updated').textContent=
+      `更新 ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+  } catch(e) {
+    ea.innerHTML=`<div class="error-banner">読み込みエラー: ${e.message}<br>URLが正しいか、スプレッドシートが「ウェブに公開」されているか確認してください。</div>`;
+    document.getElementById('log-list').innerHTML='';
+  } finally {
+    btn.classList.remove('loading'); icon.classList.remove('spin'); label.textContent='更新';
+  }
+}
+
+function renderStats(d) {
+  const posts=d.reduce((a,r)=>a+(r.posts||0),0), reach=d.reduce((a,r)=>a+(r.reach||0),0),
+        eg=d.reduce((a,r)=>a+(r.eg||0),0), fw=d.reduce((a,r)=>a+(r.fw||0),0);
+  const egRate=reach>0?(eg/reach*100).toFixed(2)+'%':'—';
+  const items=[
+    {lbl:'作業件数',val:d.length,unit:'件'},{lbl:'投稿数',val:posts,unit:'件'},
+    {lbl:'リーチ',val:reach>0?reach.toLocaleString():'0',unit:''},
+    {lbl:'EG数',val:eg>0?eg.toLocaleString():'0',unit:''},
+    {lbl:'EG率',val:egRate,unit:''},{lbl:'新規FW',val:fw,unit:'人'}
+  ];
+  document.getElementById('stats-grid').innerHTML=items.map(i=>
+    `<div class="stat-card"><div class="stat-label">${i.lbl}</div><div class="stat-value">${i.val}<span class="stat-unit">${i.unit?' '+i.unit:''}</span></div></div>`
+  ).join('');
+}
+
+function renderList(d) {
+  document.getElementById('log-count').textContent=`${d.length}件の作業`;
+  const list=document.getElementById('log-list');
+  if (!d.length){list.innerHTML='<div class="empty-state">作業データがありません</div>';return;}
+  list.innerHTML=d.map((r,i)=>{
+    const hasM=r.posts!=null||r.reach!=null||r.eg!=null||r.fw!=null;
+    return `<div class="log-card" style="animation-delay:${i*.04}s">
+      <div class="card-header">
+        <span class="card-date">${r.date}</span>
+        <span class="card-dow">${r.dow}曜日</span>
+        <div class="spacer"></div>
+        <span class="platform-pill ${pClass(r.platform)}">${r.platform||'—'}</span>
+        <span class="cat-pill">${r.category||'—'}</span>
+      </div>
+      <div class="card-body">
+        ${r.detail?`<div class="card-detail">${r.detail}</div>`:'<div class="card-no-detail">作業内容の記載なし</div>'}
+        ${hasM?`<div class="card-metrics">
+          ${r.posts!=null?`<div class="card-metric">投稿数<strong>${r.posts}</strong></div>`:''}
+          ${r.reach!=null?`<div class="card-metric">リーチ<strong>${r.reach.toLocaleString()}</strong></div>`:''}
+          ${r.eg!=null?`<div class="card-metric">EG数<strong>${r.eg.toLocaleString()}</strong></div>`:''}
+          ${r.fw!=null?`<div class="card-metric">新規FW<strong>${r.fw}</strong></div>`:''}
+        </div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function rebuildFilter() {
+  const dates=[...new Set(DATA.map(r=>r.date))].sort();
+  const c=document.getElementById('day-filter'); c.innerHTML='';
+  const all=document.createElement('button');
+  all.className='fbtn active'; all.textContent='すべて';
+  all.onclick=()=>{activeDay='all';update();sync('all');};
+  c.appendChild(all);
+  dates.forEach(d=>{
+    const b=document.createElement('button');
+    b.className='fbtn'; b.textContent=d; b.dataset.d=d;
+    b.onclick=()=>{activeDay=d;update();sync(d);};
+    c.appendChild(b);
+  });
+}
+
+function sync(active) {
+  document.querySelectorAll('.fbtn').forEach(b=>
+    b.classList.toggle('active',(b.textContent==='すべて'&&active==='all')||b.dataset.d===active));
+}
+
+function update() {
+  const d=DATA.filter(r=>activeDay==='all'||r.date===activeDay);
+  renderStats(d); renderList(d);
+}
+
+loadData();
+</script>
+</body>
+</html>
